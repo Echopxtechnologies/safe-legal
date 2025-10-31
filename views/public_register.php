@@ -609,7 +609,7 @@
                                            required
                                            max="<?php echo date('Y-m-d', strtotime('-18 years')); ?>"
                                            value="<?php echo set_value('date_of_birth'); ?>">
-                                    <small class="text-muted">You must be at least 18 years old</small>
+                                    <!-- <small class="text-muted">You must be at least 18 years old</small> -->
                                 </div>
                             </div>
                         </div>

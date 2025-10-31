@@ -39,18 +39,18 @@
                                         <i class="fa fa-user"></i> Basic Details
                                     </a>
                                 </li>
-                                <li class="<?php echo !isset($student) ? 'disabled' : ''; ?>">
-                                    <a href="#tab_contact" data-toggle="tab" aria-expanded="false" <?php echo !isset($student) ? 'onclick="return false;" style="cursor: not-allowed; opacity: 0.5;"' : ''; ?>>
+                                <li>
+                                    <a href="#tab_contact" data-toggle="tab" aria-expanded="false">
                                         <i class="fa fa-phone"></i> Contact Info
                                     </a>
                                 </li>
-                                <li class="<?php echo !isset($student) ? 'disabled' : ''; ?>">
-                                    <a href="#tab_destination" data-toggle="tab" aria-expanded="false" <?php echo !isset($student) ? 'onclick="return false;" style="cursor: not-allowed; opacity: 0.5;"' : ''; ?>>
+                                <li>
+                                    <a href="#tab_destination" data-toggle="tab" aria-expanded="false">
                                         <i class="fa fa-globe"></i> Destination
                                     </a>
                                 </li>
-                                <li class="<?php echo !isset($student) ? 'disabled' : ''; ?>">
-                                    <a href="#tab_payment" data-toggle="tab" aria-expanded="false" <?php echo !isset($student) ? 'onclick="return false;" style="cursor: not-allowed; opacity: 0.5;"' : ''; ?>>
+                                <li>
+                                    <a href="#tab_payment" data-toggle="tab" aria-expanded="false">
                                         <i class="fa fa-money"></i> Payment
                                     </a>
                                 </li>
@@ -90,7 +90,6 @@
                                         <i class="fa fa-handshake-o"></i> Referral
                                     </a>
                                 </li>
-                                
                                 <?php endif; ?>
                                 <li>
                                     <a href="#tab_documents" data-toggle="tab" aria-expanded="false">
@@ -187,7 +186,7 @@
                                                    class="form-control" required
                                                    max="<?php echo date('Y-m-d'); ?>"
                                                    value="<?php echo isset($student) ? $student->date_of_birth : ''; ?>">
-                                            <small class="text-muted">Candidate must be at least 18 years old</small>
+                                            <!-- <small class="text-muted">Candidate must be at least 18 years old</small> -->
                                         </div>
                                     </div>
                                 </div>
@@ -554,11 +553,12 @@
                                         <div class="form-group">
                                             <label for="payment_method" class="control-label">Payment Method</label>
                                             <select name="payment_method" id="payment_method" class="form-control">
-                                                <option value="cash">Cash</option>
-                                                <option value="bank_transfer">Bank Transfer</option>
-                                                <option value="upi">UPI</option>
-                                                <option value="card">Card</option>
-                                                <option value="other">Other</option>
+                                                <option value="cash" <?php echo (isset($student) && $student->payment_method == 'cash') ? 'selected' : ''; ?>>Cash</option>
+                                                <option value="online" <?php echo (isset($student) && $student->payment_method == 'online') ? 'selected' : ''; ?>>Online</option>
+                                                <option value="bank_transfer" <?php echo (isset($student) && $student->payment_method == 'bank_transfer') ? 'selected' : ''; ?>>Bank Transfer</option>
+                                                <option value="upi" <?php echo (isset($student) && $student->payment_method == 'upi') ? 'selected' : ''; ?>>UPI</option>
+                                                <option value="card" <?php echo (isset($student) && $student->payment_method == 'card') ? 'selected' : ''; ?>>Card</option>
+                                                <option value="other" <?php echo (isset($student) && $student->payment_method == 'other') ? 'selected' : ''; ?>>Other</option>
                                             </select>
                                         </div>
                                     </div>

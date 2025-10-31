@@ -2561,4 +2561,15 @@ public function verify_student_document($id, $staff_id)
     return $this->db->update(db_prefix() . 'sls_student_documents', $data, ['id' => $id]);
 }
 
+
+public function get_last_student_payment($student_id)
+{
+    return $this->db->select('payment_method, transaction_reference, payment_date, payment_notes')
+                    ->from('tblsls_payments')
+                    ->where('student_id', $student_id)
+                    ->order_by('payment_date', 'DESC')
+                    ->limit(1)
+                    ->get()
+                    ->row();
+}
 }

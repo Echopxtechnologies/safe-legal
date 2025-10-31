@@ -300,6 +300,7 @@ class Safelegalsolutions_client extends ClientsController
             
             // PAID PACKAGE: Create invoice and redirect to Razorpay
             $this->_process_paid_package($student, $item);
+
             
         } catch (Exception $e) {
             log_activity($this->log_prefix . ' - Purchase Error: ' . $e->getMessage());
@@ -651,7 +652,7 @@ class Safelegalsolutions_client extends ClientsController
             $this->db->insert(db_prefix() . 'sls_payments', [
                 'student_id' => $student_id,
                 'payment_id' => $payment_id,
-                'payment_method' => 'other', // Razorpay
+                'payment_method' => 'online', // Razorpay
                 'amount' => $invoice->total,
                 'payment_date' => date('Y-m-d H:i:s'),
                 'payment_notes' => 'Razorpay payment successful',
